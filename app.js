@@ -2,7 +2,7 @@
    Binance public endpoints currently power crypto prices and candles.
    Forex, indices and synthetic-index rows are clearly marked as preview values.
    This is a paper-trading UI; it is not connected to a broker. */
-const state={category:"All",symbol:"BTCUSDT",interval:"1d",activity:[],view:"overview"};
+const state={category:"All",symbol:"BTCUSDT",interval:"1d",terminalInterval:"4h",activity:[],view:"overview"};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=(n,d=2)=>Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const assets=[
