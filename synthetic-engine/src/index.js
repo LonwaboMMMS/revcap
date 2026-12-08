@@ -86,12 +86,22 @@ function makeHistory(config, seed, now) {
   return { state, candles };
 }
 
+function calculateChange24h(market) {
+  const candles = market.candles || [];
+  // Compare the current price with the opening price of the candle
+  // that began 1,440 minutes (24 hours) before the latest candle.
+  if (candles.length < 1441) return null;
+  const reference = candles[candles.length - 1440];
+  if (!reference || !Number.isFinite(reference.open) || reference.open <= 0) return null;
+  return Number((((market.state.price - reference.open) / reference.open) * 100).toFixed(5));
+}
+
 function publicMarket(market) {
   return {
     symbol: market.state.symbol,
     name: market.state.name,
     price: market.state.price,
-    change24h: market.change24h,
+    change24h: calculateChange24h(market),
     volatility: market.config.volatility,
     regime: ["RANGE", "UPTREND", "DOWNTREND"][market.state.regime] || "RANGE",
     timestamp: Date.now(),
@@ -217,8 +227,7 @@ export class SyntheticMarketEngine extends DurableObject {
         bar.close = s.price;
       }
 
-      const old = market.candles[Math.max(0, market.candles.length - 1441)];
-      market.change24h = old && old.open ? ((s.price - old.open) / old.open) * 100 : 0;
+      market.change24h = calculateChange24h(market);
       updates.push(publicMarket(market));
     }
 
