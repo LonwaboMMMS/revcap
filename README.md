@@ -44,3 +44,14 @@ This is a static site. Open index.html in a browser or serve the repository with
 5. Implement paper-trading orders, positions, valuation and risk controls.
 6. Add attributed financial headlines and an economic calendar.
 7. Add authentication and secure account storage before considering real-money functionality.
+
+## Multi-currency paper accounts
+
+- Supported currencies: ZAR, USD, GBP and EUR. New browser demo accounts default to ZAR with R100,000 virtual funds. Additional currency wallets are independent and start at zero.
+- Cash, positions, open orders and order history are isolated per currency wallet. Switching the selector does not convert or combine balances.
+- USD-quoted crypto prices are converted using the public USD-base reference-rate feed from open.er-api.com. Simulated fills store the applied FX rate, quote currency, account currency and timestamp.
+- Demo records remain in browser localStorage. They are not authenticated, multi-device or suitable for real funds.
+
+## Server-side financial architecture groundwork
+
+A D1 migration and architecture note are included under migrations/ and docs/. They define currency accounts, integer minor-unit balances, immutable ledger entries, order/position records, FX snapshots, payment intents, withdrawal requests, audit events and idempotency keys. No real-money payment, custody, withdrawal or broker execution endpoint is enabled.
