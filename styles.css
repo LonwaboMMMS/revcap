@@ -4,3 +4,6 @@
 @media(max-width:1050px){.terminal-layout{grid-template-columns:minmax(0,1fr) 285px}.terminal-chart{height:300px}}
 @media(max-width:800px){.terminal-layout{grid-template-columns:1fr}.order-ticket{min-height:unset}.terminal-chart{height:290px}}
 @media(max-width:600px){.terminal-heading{align-items:flex-start;gap:12px;flex-direction:column}.terminal-account{width:100%}.terminal-chart-tools{align-items:flex-start;gap:9px;flex-direction:column}.terminal-chart-tools .timeframes{width:100%;justify-content:space-between}.terminal-chart{height:260px}.terminal-market{padding:0 10px 10px}.terminal-chart-foot{gap:8px;flex-direction:column}.terminal-positions{padding:0 9px 8px}.terminal-tabs{gap:10px}.terminal-tabs button{font-size:8px;padding:13px 2px}.terminal-table th,.terminal-table td{padding:10px 7px}}
+
+/* Multi-currency paper account selector */
+.account-currency-select{appearance:none;background:#17102b;border:1px solid rgba(190,174,231,.2);border-radius:7px;color:#ded7eb;padding:8px 10px;font:700 9px "DM Mono",monospace;letter-spacing:.4px;outline:none;cursor:pointer}.account-currency-select:focus{border-color:#a78af4}.account-currency-select option{background:#17102b;color:#fff}
